@@ -67,10 +67,6 @@ def is_verified(site, meta, ver, min_height=1080):
         return False, None
     if rec.get("verified") is True:
         return True, rec
-    if meta.get("kind") == "collect":
-        h = rec.get("max_height")
-        if rec.get("ok") and isinstance(h, (int, float)) and h >= min_height:
-            return True, rec
     return False, rec
 
 
@@ -197,14 +193,32 @@ def main():
     lines = ["# new-box-b 构建报告", "", f"- 生成时间: {now}", f"- 主配置站点数: {len(main_sites)}（基线 {len(baseline)} + 已验证新增 {len(added_main)}）",
              f"- 4K 专区站点数: {len(sites_4k)}", f"- 首页: {main_sites[0].get('name') if main_sites else '-'}；兜底: {fb}", ""]
 
-    lines += ["## 主列表新增候选状态", "", "| 站点 | 类型 | 状态 | 最大高度 | 码率kbps | 延迟ms | 说明 |", "|---|---|---|---|---|---|---|"]
+    lines += ["## 主列表新增候选状态", "", "| 站点 | 类型 | 状态 | 成功率 | 真实高度(中位/最佳) | 码率kbps | 延迟ms | 说明 |", "|---|---|---|---|---|---|---|---|"]
     for site, meta, rec in added_main + skipped_main:
         rec = rec or {}
-        status = "已收录" if rec.get("verified") is True or (meta.get("kind") == "collect" and rec.get("ok") and isinstance(rec.get("max_height"), (int, float)) and rec.get("max_height") >= min_h) else (rec.get("status") or meta.get("status") or "待验证")
-        lines.append("| {} | {} | {} | {} | {} | {} | {} |".format(
-            site.get("name"), meta.get("kind"), status,
-            rec.get("max_height", "-"), rec.get("bandwidth_kbps", "-"), rec.get("api_ms", "-"),
-            rec.get("note") or meta.get("note") or ""))
+        if rec.get("verified") is True:
+            status = "已收录"
+        elif meta.get("kind") == "collect" and rec.get("rounds_total"):
+            okn, total = rec.get("ok_rounds", 0), rec.get("rounds_total", 0)
+            need = max(1, -(-total * 3 // 5))  # ceil(0.6 * total)
+            if okn == 0:
+                status = "本轮不可达"
+            elif okn < need:
+                status = "稳定性不足"
+            elif rec.get("actual_height_median") is not None and (rec.get("actual_height_median", 0) < 1080 or (rec.get("actual_width_median") or 0) < 1920):
+                status = "清晰度不足(中位)"
+            else:
+                status = "未达稳定1080p"
+        else:
+            status = rec.get("status") or meta.get("status") or "待验证"
+        heights = "%sx%s / %sx%s" % (
+            rec.get("actual_width_median") or "-", rec.get("actual_height_median") or "-",
+            rec.get("actual_width") or "-", rec.get("actual_height") or "-")
+        rate = "%s/%s" % (rec.get("ok_rounds", "-"), rec.get("rounds_total", "-")) if meta.get("kind") == "collect" else "-"
+        bw = rec.get("actual_bitrate_kbps") or rec.get("declared_bandwidth_kbps") or "-"
+        lines.append("| {} | {} | {} | {} | {} | {} | {} | {} |".format(
+            site.get("name"), meta.get("kind"), status, rate, heights, bw, rec.get("api_ms", "-"),
+            (rec.get("note") or meta.get("note") or "")[:180]))
 
     lines += ["", "## 4K 专区候选（均为待实机验证）", "", "| 站点 | api | 说明 |", "|---|---|---|"]
     for c in cands_4k:
