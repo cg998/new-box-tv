@@ -1,31 +1,32 @@
-# new-box-b 项目交接与进度恢复文档
+# new-box-tv 项目交接与进度恢复文档
 
-> 更新时间：2026-12-26 23:30（北京时间）
+> 更新时间：2026-12-26 23:45（北京时间）
 > 用途：下次会话/换模型/隔天继续时，先读本文件即可恢复全部决策、现状、数据位置和下一步。
 
 ## 0. 一句话现状
 
-- 新仓库 **cg998/new-box-b** 已创建并公开，当前已整合旧仓库 69 站 + 社区 36 个家庭向直连候选，完成 3 轮可用性/稳定性/真实分辨率探测，**红牛、玉兔、奇艺** 3 个直连源转正进入主列表（`dist/family.json` 共 72 站）。
+- 新仓库 **cg998/new-box-tv** 已创建并公开，当前已整合旧仓库 69 站 + 社区 36 个家庭向直连候选，完成 3 轮可用性/稳定性/真实分辨率探测，**红牛、玉兔、奇艺** 3 个直连源转正进入主列表（`dist/family.json` 共 72 站）。
+- 仓库已由 `cg998/new-box-b` 正式改名为 `cg998/new-box-tv`（2026-12-26 晚），本地目录、git remote、README、脚本、配置说明与本文件均已同步更新。
 - **红牛资源、玉兔资源已同步到旧仓库 cg998/TvBox 的 `my_sites.json`**，旧仓库 Actions 已重新生成并部署，旧接口现 73 站（`hongniu`、`yutu` 已包含）。
 - 壳子路线已定：**只做蜂蜜/FongMi 系**（`FongMi/TV`，GPL-3.0），不再做 TVBox 壳；NewBox 只参考简约界面布局，不使用其闭源 APK。
 - 4K 专区结论：新增 14 个 4K 候选几乎全是**网盘分享/网盘搜索类**，只在蜂蜜/FongMi 登录网盘后可能可用，TVBox/NewBox 经典壳基本不可用；4K 专区仍是试验田，未实机验证。
 
 ## 1. 已定决策（不要再反复）
 
-1. 旧仓库 `cg998/TvBox` 继续给父母用；新仓库 `cg998/new-box-b` 独立演进，暂时公开。
+1. 旧仓库 `cg998/TvBox` 继续给父母用；新仓库 `cg998/new-box-tv` 独立演进，暂时公开。
 2. 主列表目标：**稳定 1080p+，免登录可直连**；4K 单独专区（蜂蜜网盘型）。
 3. 旧仓库全部 69 个站点、所有分类（短剧/体育/儿童/戏曲/养生/APP 逆向/盘搜等）全部保留，不删减。
 4. 壳子只基于蜂蜜/FongMi；NewBox 仅参考布局；不做 TVBox 壳。
-5. 新直连源先在 `new-box-b` 实测转正，连续稳定后才考虑同步旧仓库；本轮已同步红牛、玉兔，奇艺暂留新仓库。
+5. 新直连源先在 `new-box-tv` 实测转正，连续稳定后才考虑同步旧仓库；本轮已同步红牛、玉兔，奇艺暂留新仓库。
 6. 社区源只作为候选池，不整包照搬；成人/擦边源不进家庭仓库。
 
 ## 2. 仓库与本地路径
 
 | 项目 | 位置 / 状态 |
 |---|---|
-| 新仓库 GitHub | https://github.com/cg998/new-box-b （public） |
-| 新仓库本地 | `E:\AI_APP\codex\codex\new-box-b` |
-| 新仓库最新已推提交 | `e2af576` feat: 整合社区直连候选并完成三轮可用性/清晰度探测（本 HANDOFF 之后还有一次文档提交） |
+| 新仓库 GitHub | https://github.com/cg998/new-box-tv （public） |
+| 新仓库本地 | `E:\AI_APP\codex\codex\new-box-tv` |
+| 新仓库最新已推提交 | 改名提交见 `git log -1`；此前为 `4206e55` docs: 添加项目交接与进度恢复文档，`e2af576` feat: 整合社区直连候选并完成三轮可用性/清晰度探测 |
 | 旧仓库 GitHub | https://github.com/cg998/TvBox （public，父母用） |
 | 旧仓库本地参考克隆 | `E:\AI_APP\codex\codex\_ref\TvBox`（浅克隆；本地 commit `502b078` 未推送成功，远端已由 API 更新，**以远端为准**，下次改旧仓库前先重新克隆/reset） |
 | 旧仓库最新远端提交 | `9cb651a` chore: 自动筛选更新源 2026-12-26（其父提交 `ee84bb8` 为置顶源新增红牛/玉兔） |
@@ -37,7 +38,7 @@
 ## 3. 新仓库当前文件与数量
 
 ```text
-new-box-b/
+new-box-tv/
   README.md
   HANDOFF.md                      ← 本文件
   config/
@@ -67,7 +68,7 @@ new-box-b/
 ### 运行命令
 
 ```powershell
-cd E:\AI_APP\codex\codex\new-box-b
+cd E:\AI_APP\codex\codex\new-box-tv
 python -m pip install requests av cryptography   # 首次
 python scripts\probe_collect.py --rounds 3 --interval 10 --workers 12 --timeout 8
 python scripts\build.py
@@ -168,26 +169,26 @@ qist 的 `spider.jar` 反查（`_ref/dex_summary.txt`）结论：
 2. **国内探针/每日健康**：目前只有开发机 3 轮数据。建议用腾讯云 SCF（每日定时，费用极低）或家里旧手机/常开设备跑 `probe_collect.py`，积累 7 天健康历史；重点复测 29 个 0/3 候选以及星光4K/天涯/最大/豪华/第一/牛牛/艾旦/巨量/大众。
 3. **4K 专区实机验证**：在蜂蜜/FongMi 上逐个测 14 个网盘候选，记录游客可播/需登录平台/失效/清晰度，再决定 `family-4k-pan.json` 与 `family-4k-direct.json` 拆分；不要直接相信“4K”名称。
 4. **FongMi/TV 壳方案**：只做蜂蜜/FongMi 系；NewBox 只参考简约布局；先验证 FongMi/TV 构建（注意 Media3/MPV AAR 依赖），再做 H1 换名/图标/默认配置/内置兜底/自签，自动换源和网盘能力原生保留。
-5. **新仓库部署**：`new-box-b` 目前只提交了 `dist` 配置，尚未把 jar 镜像到自有 COS；raw GitHub 的 csp jar 在国内可能拉不到。后续把 `deploy_cos.py` 迁到新仓库，使用新 key 前缀（如 `new-box-b/`）并配置新仓库 Secrets；不要覆盖旧仓库 `my_interface.json`。
+5. **新仓库部署**：`new-box-tv` 目前只提交了 `dist` 配置，尚未把 jar 镜像到自有 COS；raw GitHub 的 csp jar 在国内可能拉不到。后续把 `deploy_cos.py` 迁到新仓库，使用新 key 前缀（如 `new-box-tv/`）并配置新仓库 Secrets；不要覆盖旧仓库 `my_interface.json`。
 6. **可选**：评估社区饭太硬/hmz 的 jar（Guard/AiNew* 类）是否值得引入；当前 qist jar 不含这些类，不建议直接复制社区 csp 配置。
 7. **安全/合规提醒**：社区配置含成人/广告/营销源，只做候选池；不要整包导入。旧仓库/新仓库都无密钥入库。
 
 ## 8. 关键文件索引
 
-- 新仓库构建报告：`new-box-b/dist/report.md`
-- 新仓库验证明细：`new-box-b/config/verification.json`
-- 新仓库候选池：`new-box-b/config/candidates_main.json`、`candidates_4k.json`
-- 新仓库策略：`new-box-b/config/policy.json`
+- 新仓库构建报告：`new-box-tv/dist/report.md`
+- 新仓库验证明细：`new-box-tv/config/verification.json`
+- 新仓库候选池：`new-box-tv/config/candidates_main.json`、`candidates_4k.json`
+- 新仓库策略：`new-box-tv/config/policy.json`
 - 探测日志：`_ref/probe_run_3rounds_v2.log`
 - 社区配置缓存：`_ref/community/<owner>__<repo>/...`
 - qist jar 反查摘要：`_ref/dex_summary.txt`
 - 社区 jar：`_ref/qist_spider.jar`、`_ref/hmz_custom_spider.jar`
 - 旧仓库远端：https://github.com/cg998/TvBox （最新 `9cb651a`）
-- 新仓库远端：https://github.com/cg998/new-box-b （HANDOFF 之前最新 `e2af576`）
+- 新仓库远端：https://github.com/cg998/new-box-tv （原 `cg998/new-box-b` 已改名；最新提交见 `git log -1`）
 
 ## 9. 恢复会话时建议先做的事
 
-1. `git -C E:\AI_APP\codex\codex\new-box-b log --oneline -3` 看最新提交。
-2. 读本文件 + `new-box-b/dist/report.md` + `new-box-b/README.md`。
+1. `git -C E:\AI_APP\codex\codex\new-box-tv log --oneline -3` 看最新提交。
+2. 读本文件 + `new-box-tv/dist/report.md` + `new-box-tv/README.md`。
 3. 如需继续测试，直接运行 `probe_collect.py`（可加 `--only 红牛` 等先验证脚本），再 `build.py`。
 4. 如需改旧仓库，先重新克隆 `cg998/TvBox` 到干净目录，不要直接用可能过期的 `_ref/TvBox`。

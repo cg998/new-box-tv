@@ -1,5 +1,5 @@
 {
-  "_说明": "new-box-b 配置策略：主列表 1080p+，4K 单独专区；旧仓库全部站点保留。",
+  "_说明": "new-box-tv 配置策略：主列表 1080p+，4K 单独专区；旧仓库全部站点保留。",
   "profiles": {
     "main": {
       "output": "dist/family.json",

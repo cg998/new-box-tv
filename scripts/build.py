@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-new-box-b 配置构建脚本
+new-box-tv 配置构建脚本
 
 输入:
   config/infra.json            基础设施基线（spider/parses/lives/rules/doh 等）
@@ -190,7 +190,7 @@ def main():
 
     # ---------- 报告 ----------
     now = time.strftime("%Y-%m-%d %H:%M:%S")
-    lines = ["# new-box-b 构建报告", "", f"- 生成时间: {now}", f"- 主配置站点数: {len(main_sites)}（基线 {len(baseline)} + 已验证新增 {len(added_main)}）",
+    lines = ["# new-box-tv 构建报告", "", f"- 生成时间: {now}", f"- 主配置站点数: {len(main_sites)}（基线 {len(baseline)} + 已验证新增 {len(added_main)}）",
              f"- 4K 专区站点数: {len(sites_4k)}", f"- 首页: {main_sites[0].get('name') if main_sites else '-'}；兜底: {fb}", ""]
 
     lines += ["## 主列表新增候选状态", "", "| 站点 | 类型 | 状态 | 成功率 | 真实高度(中位/最佳) | 码率kbps | 延迟ms | 说明 |", "|---|---|---|---|---|---|---|---|"]
