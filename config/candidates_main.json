@@ -1,0 +1,242 @@
+{
+  "_说明": "主列表新增候选（来自 qist/tvbox jsm.json）。默认不进入主列表，验证通过后由 build.py 收录。",
+  "candidates": [
+    {
+      "site": {
+        "key": "xkyk_4k_pan",
+        "name": "影视 • 星光4K[直连]",
+        "type": 1,
+        "api": "https://xkykmovie.com/api/maccms",
+        "searchable": 1,
+        "quickSearch": 1,
+        "filterable": 1,
+        "changeable": 1,
+        "categories": [
+          "电影",
+          "电视剧",
+          "动漫",
+          "综艺",
+          "纪录片"
+        ]
+      },
+      "meta": {
+        "zone": "main",
+        "source": "qist/tvbox jsm.json",
+        "kind": "collect",
+        "status": "candidate",
+        "note": "直连采集源，需 probe_collect.py 实测 ≥1080p 才可进入主列表；上游标称 4K[直连]，同时作为 4K 候选",
+        "also_4k": true
+      }
+    },
+    {
+      "site": {
+        "key": "天涯采集",
+        "name": "影视 • 天涯",
+        "type": 1,
+        "api": "http://tyyszy.com/api.php/provide/vod",
+        "style": {
+          "type": "rect",
+          "ratio": 1.33
+        },
+        "searchable": 1,
+        "quickSearch": 1,
+        "filterable": 1,
+        "changeable": 1,
+        "playerType": 2
+      },
+      "meta": {
+        "zone": "main",
+        "source": "qist/tvbox jsm.json",
+        "kind": "collect",
+        "status": "candidate",
+        "note": "直连采集源，需 probe_collect.py 实测 ≥1080p 才可进入主列表"
+      }
+    },
+    {
+      "site": {
+        "key": "U酷资源風",
+        "name": "影视 • 尤酷[直连]",
+        "type": 1,
+        "api": "https://api.ukuapi88.com/api.php/provide/vod/",
+        "searchable": 1,
+        "categories": [
+          "综艺",
+          "动漫",
+          "动作片",
+          "喜剧片",
+          "爱情片",
+          "科幻片",
+          "恐怖片",
+          "剧情片",
+          "战争片",
+          "国产剧",
+          "港澳剧",
+          "日剧",
+          "欧美剧",
+          "动漫电影",
+          "台湾剧",
+          "韩剧",
+          "泰剧",
+          "记录片",
+          "短剧",
+          "奇幻片",
+          "犯罪片"
+        ],
+        "header": {
+          "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.0 Mobile/15E148 Safari/604.1"
+        }
+      },
+      "meta": {
+        "zone": "main",
+        "source": "qist/tvbox jsm.json",
+        "kind": "collect",
+        "status": "candidate",
+        "note": "直连采集源，需 probe_collect.py 实测 ≥1080p 才可进入主列表"
+      }
+    },
+    {
+      "site": {
+        "key": "建安采集",
+        "name": "影视 • 建安",
+        "type": 1,
+        "api": "http://154.219.117.232:9981/jacloudapi.php/provide/vod",
+        "style": {
+          "type": "rect",
+          "ratio": 1.33
+        },
+        "searchable": 1,
+        "quickSearch": 1,
+        "filterable": 1,
+        "changeable": 1,
+        "playerType": 2
+      },
+      "meta": {
+        "zone": "main",
+        "source": "qist/tvbox jsm.json",
+        "kind": "collect",
+        "status": "candidate",
+        "note": "直连采集源，需 probe_collect.py 实测 ≥1080p 才可进入主列表"
+      }
+    },
+    {
+      "site": {
+        "key": "暴風",
+        "name": "影视 • 暴風[直连]",
+        "type": 1,
+        "api": "https://apibfzy.com/api.php/provide/vod/",
+        "searchable": 1,
+        "changeable": 1
+      },
+      "meta": {
+        "zone": "main",
+        "source": "qist/tvbox jsm.json",
+        "kind": "collect",
+        "status": "candidate",
+        "note": "直连采集源，需 probe_collect.py 实测 ≥1080p 才可进入主列表"
+      }
+    },
+    {
+      "site": {
+        "key": "juliang",
+        "name": "影视 • 巨量",
+        "type": 1,
+        "api": "https://api.juliang.live/api/provide/vod/",
+        "searchable": 1,
+        "quickSearch": 1,
+        "filterable": 1,
+        "changeable": 1
+      },
+      "meta": {
+        "zone": "main",
+        "source": "qist/tvbox jsm.json",
+        "kind": "collect",
+        "status": "candidate",
+        "note": "直连采集源，需 probe_collect.py 实测 ≥1080p 才可进入主列表"
+      }
+    },
+    {
+      "site": {
+        "key": "wujin",
+        "name": "影视 • 无尽",
+        "type": 1,
+        "api": "https://api.wujinapi.com/api.php/provide/vod/",
+        "searchable": 1,
+        "quickSearch": 1,
+        "filterable": 1,
+        "changeable": 1
+      },
+      "meta": {
+        "zone": "main",
+        "source": "qist/tvbox jsm.json",
+        "kind": "collect",
+        "status": "candidate",
+        "note": "直连采集源，需 probe_collect.py 实测 ≥1080p 才可进入主列表"
+      }
+    },
+    {
+      "site": {
+        "key": "zuidazy",
+        "name": "影视 • 最大",
+        "type": 1,
+        "api": "https://api.zuidapi.com/api.php/provide/vod/",
+        "searchable": 1,
+        "quickSearch": 1,
+        "filterable": 1,
+        "changeable": 1
+      },
+      "meta": {
+        "zone": "main",
+        "source": "qist/tvbox jsm.json",
+        "kind": "collect",
+        "status": "candidate",
+        "note": "直连采集源，需 probe_collect.py 实测 ≥1080p 才可进入主列表"
+      }
+    },
+    {
+      "site": {
+        "key": "q_金牌影视",
+        "name": "金牌 • 影视",
+        "type": 3,
+        "api": "csp_Jpys",
+        "ext": "https://www.sunnafh.com,https://m.sizhengxt.com,https://m.jiabaide.cn"
+      },
+      "meta": {
+        "zone": "main",
+        "source": "qist/tvbox jsm.json",
+        "kind": "csp",
+        "status": "candidate_manual",
+        "note": "秒播/爬虫源，脚本无法判定清晰度，需实机抽样后人工确认"
+      }
+    },
+    {
+      "site": {
+        "key": "q_看剧",
+        "name": "看剧 • 影视",
+        "type": 3,
+        "api": "csp_KanJuAI"
+      },
+      "meta": {
+        "zone": "main",
+        "source": "qist/tvbox jsm.json",
+        "kind": "csp",
+        "status": "candidate_manual",
+        "note": "秒播/爬虫源，脚本无法判定清晰度，需实机抽样后人工确认"
+      }
+    },
+    {
+      "site": {
+        "key": "q_星辰影视",
+        "name": "星辰 • 影视",
+        "type": 3,
+        "api": "csp_XingChen"
+      },
+      "meta": {
+        "zone": "main",
+        "source": "qist/tvbox jsm.json",
+        "kind": "csp",
+        "status": "candidate_manual",
+        "note": "秒播/爬虫源，脚本无法判定清晰度，需实机抽样后人工确认"
+      }
+    }
+  ]
+}

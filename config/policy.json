@@ -1,0 +1,31 @@
+{
+  "_说明": "new-box-b 配置策略：主列表 1080p+，4K 单独专区；旧仓库全部站点保留。",
+  "profiles": {
+    "main": {
+      "output": "dist/family.json",
+      "homepage_key": "独播影视",
+      "fallback_key": "lzzy",
+      "priority_keys": [
+        "独播影视",
+        "瓜子影视",
+        "双星",
+        "1905",
+        "即刻",
+        "移动"
+      ],
+      "include_verified_main": true,
+      "include_experimental_4k": false
+    },
+    "4k": {
+      "output": "dist/family-4k.json",
+      "homepage_key": "双星",
+      "fallback_key": "lzzy",
+      "include_baseline_4k": true,
+      "include_4k_candidates": true
+    }
+  },
+  "verification": {
+    "main_collect_min_height": 1080,
+    "note": "主列表只自动收录实测 ≥1080p 的直连候选；csp 候选必须在 verification.json 中人工标记 verified=true 才会进入主列表。"
+  }
+}
